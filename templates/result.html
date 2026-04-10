@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body{text-align:center;font-family:Arial;}
+        table{margin:auto;border-collapse:collapse;}
+        th,td{border:1px solid black;padding:10px;}
+    </style>
+</head>
+<body>
+
+<h2>Your Score: {{ score }}/10</h2>
+
+<h3>Leaderboard</h3>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Score</th>
+    </tr>
+
+    {% for row in leaderboard %}
+    <tr>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">Go Home</a>
+
+</body>
+</html>
