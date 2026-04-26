@@ -10,23 +10,28 @@
 </head>
 <body>
 
-<h2>Your Score: {{ score }}/10</h2>
+<h1>Quiz Completed 🎉</h1>
 
-<h3>Leaderboard</h3>
+    <h2>Topic: {{ topic }}</h2>
+    <h2>Your Score: {{ score }}/10</h2>
 
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Score</th>
-    </tr>
+    {% if score >= 8 %}
+        <img src="{{ url_for('static', filename='excellent.jpg') }}" width="200">
+        <p>Excellent! 🔥</p>
 
-    {% for row in leaderboard %}
-    <tr>
-        <td>{{ row[1] }}</td>
-        <td>{{ row[2] }}</td>
-    </tr>
-    {% endfor %}
-</table>
+    {% elif score >= 5 %}
+        <img src="{{ url_for('static', filename='goodjob.jpg') }}" width="200">
+        <p>Good job 👍</p>
+
+    {% else %}
+        <img src="{{ url_for('static', filename='tryagain.jpg') }}" width="200">
+        <p>Keep practicing 💪</p>
+    {% endif %}
+
+    <br><br>
+<a href="/leaderboard/{{ topic }}">
+    <button>View Leaderboard</button>
+</a>
 
 <br>
 <a href="/">Go Home</a>

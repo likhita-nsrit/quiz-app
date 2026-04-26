@@ -5,25 +5,27 @@
 </head>
 <body>
 
-<h2>Leaderboard</h2>
+    <h2 style="text-align: center;">Leaderboard</h2>
 
-<table border="1" align="center">
-    <tr>
-        <th>Name</th>
-        <th>Score</th>
-    </tr>
+    <table border="1" align="center">
+        <tr>
+            <th>Name</th>
+            <th>Score</th>
+        </tr>
 
-    {% for row in data %}
-    <tr>
-        <td>{{ row[0] }}</td>
-        <td>{{ row[1] }}</td>
-    </tr>
-    {% endfor %}
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
 
-</table>
-
-<br>
-<a href="/">Go Home</a>
-
+    </table>
+    <br>
+    <div style="text-align:center; margin-top:20px;">
+    <a href="/">
+        <button>Go Home</button>
+    </a>
+</div>
 </body>
 </html>
